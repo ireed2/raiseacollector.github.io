@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Picks — RaiseACollector</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf7f2;--cream-2:#f3ede3;--cream-3:#e8dfd0;--ink:#2d2a26;--ink-2:#5c5650;--ink-3:#9a9088;--border:#e0d8cc;--red:#e8736a;--red-bg:#fdecea;--yellow:#f5c842;--yellow-bg:#fef9e6;--blue:#6baed6;--blue-bg:#eaf4fb;--green:#74c476;--green-bg:#edf7ee;--purple:#b39ddb;--purple-bg:#f3effc;--orange:#f4956a;--orange-bg:#fef0e8;--pink:#f48fb1;--pink-bg:#fdeef4;--teal:#4db6ac;--teal-bg:#e8f7f6;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+nav{background:var(--cream);border-bottom:2.5px solid var(--ink);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-ball{width:26px;height:26px;border-radius:50%;background:var(--red);border:2.5px solid var(--ink);display:inline-block;position:relative;flex-shrink:0;}
+.logo-ball::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:2.5px;background:var(--ink);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:100px;border:2px solid transparent;transition:all 0.15s;}
+.nav-links a:hover,.nav-links a.active{background:var(--cream-2);border-color:var(--border);color:var(--ink);}
+.nav-cta{background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;}
+.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px;}
+.ey-red{background:var(--red-bg);color:#c0392b;border:1.5px solid var(--red);}
+.ey-yellow{background:var(--yellow-bg);color:#b8861a;border:1.5px solid var(--yellow);}
+.ey-blue{background:var(--blue-bg);color:#2a7ab5;border:1.5px solid var(--blue);}
+.ey-green{background:var(--green-bg);color:#3a8c3c;border:1.5px solid var(--green);}
+.ey-purple{background:var(--purple-bg);color:#7c5cbf;border:1.5px solid var(--purple);}
+.ey-orange{background:var(--orange-bg);color:#c96a3a;border:1.5px solid var(--orange);}
+.ey-teal{background:var(--teal-bg);color:#2e8b84;border:1.5px solid var(--teal);}
+.section-h2{font-family:'Baloo 2',cursive;font-size:clamp(26px,3.5vw,40px);line-height:1.15;color:var(--ink);margin-bottom:10px;}
+.btn{background:var(--red);color:white;border:2.5px solid var(--ink);border-radius:100px;padding:13px 28px;font-size:15px;font-weight:800;text-decoration:none;display:inline-block;font-family:'Nunito',sans-serif;box-shadow:4px 4px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn.alt{background:var(--cream);color:var(--ink);}
+.btn.sm{padding:9px 20px;font-size:14px;box-shadow:3px 3px 0 var(--ink);}
+.ad-slot{background:var(--cream-2);border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;}
+.page-hero{background:var(--cream-2);border-bottom:2.5px solid var(--ink);padding:48px 5% 40px;}
+.page-hero-inner{max-width:1100px;margin:0 auto;}
+.page-hero h1{font-family:'Baloo 2',cursive;font-size:clamp(32px,5vw,52px);line-height:1.1;color:var(--ink);margin-bottom:12px;}
+.page-hero p{font-size:17px;color:var(--ink-2);max-width:560px;line-height:1.75;}
+
+/* HONEST NOTE */
+.honest-note{background:var(--yellow-bg);border:2.5px solid var(--ink);border-radius:16px;padding:18px 22px;max-width:1100px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start;}
+.hn-icon{font-size:24px;flex-shrink:0;}
+.hn-text h4{font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;margin-bottom:4px;}
+.hn-text p{font-size:13px;color:var(--ink-2);line-height:1.6;}
+
+/* CATEGORY TABS */
+.cat-bar{padding:24px 5% 0;max-width:1100px;margin:0 auto;}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.cat-tab{background:white;border:2px solid var(--border);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all 0.15s;font-family:'Nunito',sans-serif;text-decoration:none;display:inline-block;}
+.cat-tab:hover,.cat-tab.active{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* PICKS SECTIONS */
+.picks-page{padding:28px 5% 72px;max-width:1100px;margin:0 auto;}
+.picks-group{margin-bottom:52px;}
+.group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--border);flex-wrap:wrap;gap:8px;}
+.group-title{font-family:'Baloo 2',cursive;font-size:24px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px;}
+.group-desc{font-size:13px;color:var(--ink-3);}
+.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.pick-card{background:white;border:2.5px solid var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;box-shadow:3px 3px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.pick-card:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.pick-icon{font-size:32px;margin-bottom:10px;}
+.pick-cat{font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.pick-name{font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.pick-why{font-size:13px;color:var(--ink-2);line-height:1.6;flex:1;margin-bottom:6px;}
+.pick-rating{display:flex;gap:2px;margin-bottom:14px;font-size:14px;}
+.pick-note{font-size:11px;color:var(--ink-3);margin-bottom:14px;font-style:italic;}
+.pick-link{display:block;text-align:center;border:2.5px solid var(--ink);border-radius:100px;padding:10px;font-size:14px;font-weight:800;text-decoration:none;color:var(--ink);transition:all 0.15s;box-shadow:2px 2px 0 var(--ink);}
+.pick-link:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);}
+.pick-link.featured{background:var(--yellow);}
+.pick-link.green-bg{background:var(--green-bg);}
+.pick-link.blue-bg{background:var(--blue-bg);}
+.pick-link.purple-bg{background:var(--purple-bg);}
+.pick-link.orange-bg{background:var(--orange-bg);}
+.pick-link.teal-bg{background:var(--teal-bg);}
+.pick-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:100px;margin-bottom:8px;align-self:flex-start;}
+.badge-top{background:var(--yellow-bg);color:#b8861a;border:1.5px solid var(--yellow);}
+.badge-free{background:var(--green-bg);color:#3a8c3c;border:1.5px solid var(--green);}
+.badge-paid{background:var(--orange-bg);color:#c96a3a;border:1.5px solid var(--orange);}
+
+/* NL + FOOTER */
+.nl-band{background:var(--ink);padding:56px 5%;text-align:center;}
+.nl-inner{max-width:520px;margin:0 auto;}
+.nl-emoji{font-size:44px;margin-bottom:14px;display:block;}
+.nl-h{font-family:'Baloo 2',cursive;font-size:clamp(24px,3.5vw,36px);color:white;margin-bottom:10px;}
+.nl-sub{font-size:15px;color:#a89e8e;line-height:1.7;margin-bottom:22px;}
+.nl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.nl-input{flex:1;min-width:200px;background:rgba(255,255,255,0.09);border:2px solid rgba(255,255,255,0.18);border-radius:100px;padding:12px 20px;font-size:15px;color:white;font-family:'Nunito',sans-serif;outline:none;}
+.nl-input::placeholder{color:#7a7060;}
+.nl-input:focus{border-color:var(--yellow);}
+.nl-btn{background:var(--yellow);color:var(--ink);border:none;border-radius:100px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+.nl-perks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.nl-perk{font-size:12px;color:#a89e8e;display:flex;align-items:center;gap:5px;}
+.pcheck{color:var(--green);font-weight:800;}
+.site-footer{background:#231f1a;color:#a89e8e;padding:48px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-logo{font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:white;display:flex;align-items:center;gap:8px;margin-bottom:10px;text-decoration:none;}
+.footer-brand p{font-size:13px;line-height:1.7;max-width:260px;}
+.fc-head{font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#6a6058;margin-bottom:12px;}
+.site-footer ul{list-style:none;}.site-footer li{margin-bottom:8px;}
+.site-footer a{color:#a89e8e;text-decoration:none;font-size:14px;transition:color 0.2s;}
+.site-footer a:hover{color:white;}
+.footer-bottom{border-top:1px solid #3a3530;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:12px;}
+.footer-disc{font-size:11px;color:#6a6058;max-width:500px;}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span class="logo-ball"></span>RaiseACollector</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="guides.html">Guides</a></li>
+    <li><a href="latest.html">Latest</a></li>
+    <li><a href="picks.html" class="active">Picks</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Free Newsletter ✉️</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow ey-yellow">⭐ Our Picks</div>
+    <h1>Things we actually<br>recommend</h1>
+    <p>Curated picks for supplies, grading services, apps, and where to buy — organized so you can find exactly what you need without wading through reviews written by people who've never collected a card in their life.</p>
+  </div>
+</div>
+
+<div style="padding:16px 5%;">
+  <div class="ad-slot" style="height:72px;max-width:1100px;margin:0 auto;">Advertisement</div>
+</div>
+
+<!-- HONEST NOTE -->
+<div style="padding:0 5%;">
+  <div class="honest-note">
+    <span class="hn-icon">🤝</span>
+    <div class="hn-text">
+      <h4>Our honest picks policy</h4>
+      <p>Some links on this page are affiliate links — we earn a small commission if you buy through them, at no extra cost to you. We only recommend things we'd actually tell a friend to buy. We never recommend something just because of a commission.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="cat-bar">
+  <div class="cat-tabs">
+    <a href="#supplies" class="cat-tab active">📦 Card Supplies</a>
+    <a href="#grading" class="cat-tab">🏅 Grading Services</a>
+    <a href="#apps" class="cat-tab">📱 Tracking Apps</a>
+    <a href="#buying" class="cat-tab">🛒 Where to Buy</a>
+    <a href="#lgs" class="cat-tab">🗺️ Find Your LGS</a>
+  </div>
+</div>
+
+<!-- PICKS CONTENT -->
+<div class="picks-page">
+
+  <!-- SUPPLIES -->
+  <div class="picks-group" id="supplies">
+    <div class="group-head">
+      <div class="group-title">📦 Card Supplies <span style="font-size:13px;font-weight:400;color:var(--ink-3);">Protect what you pull</span></div>
+    </div>
+    <div class="picks-grid">
+
+      <div class="pick-card" style="border-top:5px solid var(--green);">
+        <span class="pick-badge badge-top">⭐ Top Pick</span>
+        <div class="pick-icon">🛡️</div>
+        <div class="pick-cat" style="color:#3a8c3c;">Step 1 — First Line of Defense</div>
+        <div class="pick-name">Dragon Shield Perfect Fit Sleeves</div>
+        <div class="pick-why">The gold standard inner sleeve for any card you care about. Crystal clear, acid-free, and sized perfectly for Pokémon cards. Every pulled rare goes straight into one of these.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <div class="pick-note">100 sleeves · ~$8 on Amazon</div>
+        <a href="#" class="pick-link featured">Shop on Amazon →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--blue);">
+        <span class="pick-badge badge-top">⭐ Top Pick</span>
+        <div class="pick-icon">📁</div>
+        <div class="pick-cat" style="color:#2a7ab5;">Step 2 — The Collection Binder</div>
+        <div class="pick-name">Ultra PRO 9-Pocket Binder</div>
+        <div class="pick-why">The most used binder setup in the hobby. 9 pockets per page, acid-free pages, and fits sleeved cards perfectly. Kids love flipping through it. Parents love how organized it keeps everything.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <div class="pick-note">~$20 on Amazon · Multiple colors</div>
+        <a href="#" class="pick-link blue-bg">Shop on Amazon →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--orange);">
+        <div class="pick-icon">📌</div>
+        <div class="pick-cat" style="color:#c96a3a;">Step 3 — For Valuable Cards</div>
+        <div class="pick-name">KMC Hard Toploaders (35pt)</div>
+        <div class="pick-why">Rigid plastic holders for any card worth $10+. Slip a penny-sleeved card inside for double protection. Essential before shipping any card or taking it to a card show.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <div class="pick-note">100 count · ~$12 on Amazon</div>
+        <a href="#" class="pick-link orange-bg">Shop on Amazon →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--purple);">
+        <div class="pick-icon">📦</div>
+        <div class="pick-cat" style="color:#7c5cbf;">Bulk Storage</div>
+        <div class="pick-name">BCW Short Card Storage Box</div>
+        <div class="pick-why">For storing large quantities of commons and uncommons. Each box holds ~150 cards. Stack them, label them, and you'll always know exactly where your bulk is.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <div class="pick-note">~$3 each · Buy a pack of 10</div>
+        <a href="#" class="pick-link purple-bg">Shop on Amazon →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GRADING -->
+  <div class="picks-group" id="grading">
+    <div class="group-head">
+      <div class="group-title">🏅 Grading Services <span style="font-size:13px;font-weight:400;color:var(--ink-3);">Only for your best cards</span></div>
+    </div>
+    <div class="picks-grid">
+
+      <div class="pick-card" style="border-top:5px solid var(--blue);">
+        <span class="pick-badge badge-top">⭐ Most Recognized</span>
+        <div class="pick-icon">🏆</div>
+        <div class="pick-cat" style="color:#2a7ab5;">Grading Company</div>
+        <div class="pick-name">PSA (Professional Sports Authenticator)</div>
+        <div class="pick-why">The most recognized and trusted name in card grading. A PSA label on a card gives buyers maximum confidence. Best for resale value. Value service runs ~$33/card (Feb 2026 pricing).</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <div class="pick-note">~$33+ per card · ~20–45 day turnaround</div>
+        <a href="#" class="pick-link blue-bg">Submit to PSA →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--green);">
+        <div class="pick-icon">🎯</div>
+        <div class="pick-cat" style="color:#3a8c3c;">Grading Company</div>
+        <div class="pick-name">CGC (Certified Guaranty Company)</div>
+        <div class="pick-why">Faster turnaround than PSA and competitive pricing. CGC is growing in collector acceptance and is a solid alternative for modern cards. Standard service runs ~$25–30/card.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <div class="pick-note">~$25+ per card · Faster turnaround</div>
+        <a href="#" class="pick-link green-bg">Submit to CGC →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--purple);">
+        <div class="pick-icon">💎</div>
+        <div class="pick-cat" style="color:#7c5cbf;">Grading Company</div>
+        <div class="pick-name">BGS (Beckett Grading Services)</div>
+        <div class="pick-why">Known for sub-grades (centering, corners, edges, surface listed separately). The only company that gives "Pristine 10" — which commands a premium over PSA 10 on some cards. More complex but rewarding for the right cards.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <div class="pick-note">~$30+ per card · Sub-grades are a differentiator</div>
+        <a href="#" class="pick-link purple-bg">Submit to BGS →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--yellow);background:var(--yellow-bg);">
+        <div class="pick-icon">💡</div>
+        <div class="pick-cat" style="color:#b8861a;">Before You Grade — Read This</div>
+        <div class="pick-name">Is Your Card Worth Grading?</div>
+        <div class="pick-why">Our guide explains the exact math — when grading makes financial sense, what to look for before submitting, and the #1 mistake new collectors make when deciding what to grade.</div>
+        <div class="pick-note">Free guide · Takes 5 minutes to read</div>
+        <a href="#" class="pick-link featured">Read the guide →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPS -->
+  <div class="picks-group" id="apps">
+    <div class="group-head">
+      <div class="group-title">📱 Tracking Apps <span style="font-size:13px;font-weight:400;color:var(--ink-3);">Know what your collection is worth</span></div>
+    </div>
+    <div class="picks-grid">
+
+      <div class="pick-card" style="border-top:5px solid var(--teal);">
+        <span class="pick-badge badge-top">⭐ Best for Families</span>
+        <div class="pick-icon">📲</div>
+        <div class="pick-cat" style="color:#2e8b84;">Collection Tracker</div>
+        <div class="pick-name">Collectr</div>
+        <div class="pick-why">Scan your cards with your phone camera and build a digital collection instantly. Shows live market values updated regularly. Kids love watching their collection value grow. Free tier is genuinely useful.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <span class="pick-badge badge-free" style="margin-bottom:8px;">Free tier available</span>
+        <a href="#" class="pick-link teal-bg">Get Collectr →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--blue);">
+        <div class="pick-icon">🃏</div>
+        <div class="pick-cat" style="color:#2a7ab5;">Collection Tracker</div>
+        <div class="pick-name">TCGPlayer Collection Tracker</div>
+        <div class="pick-why">Built into TCGPlayer — the largest card marketplace in the US. Add cards to your collection and get live pricing directly from the marketplace. Particularly useful if you plan to sell on TCGPlayer.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <span class="pick-badge badge-free" style="margin-bottom:8px;">Free</span>
+        <a href="#" class="pick-link blue-bg">Try TCGPlayer →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--purple);">
+        <div class="pick-icon">📊</div>
+        <div class="pick-cat" style="color:#7c5cbf;">Price Checking</div>
+        <div class="pick-name">PriceCharting</div>
+        <div class="pick-why">The quickest way to look up a card's historical price chart. Great for checking whether a card is rising, falling, or stable — before buying or selling. Free, web-based, no app needed.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <span class="pick-badge badge-free" style="margin-bottom:8px;">Free · Web-based</span>
+        <a href="#" class="pick-link purple-bg">Visit PriceCharting →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WHERE TO BUY -->
+  <div class="picks-group" id="buying">
+    <div class="group-head">
+      <div class="group-title">🛒 Where to Buy <span style="font-size:13px;font-weight:400;color:var(--ink-3);">Get the right price every time</span></div>
+    </div>
+    <div class="picks-grid">
+
+      <div class="pick-card" style="border-top:5px solid var(--green);">
+        <span class="pick-badge badge-top">⭐ Best for Singles</span>
+        <div class="pick-icon">🎯</div>
+        <div class="pick-cat" style="color:#3a8c3c;">Buy Singles</div>
+        <div class="pick-name">TCGPlayer</div>
+        <div class="pick-why">The best place to buy individual cards in the US. Real-time market prices from hundreds of sellers. Want a specific card without gambling on packs? This is where you buy it. Almost always cheaper than opening packs.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <a href="#" class="pick-link featured">Browse TCGPlayer →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--blue);">
+        <div class="pick-icon">🏪</div>
+        <div class="pick-cat" style="color:#2a7ab5;">Sealed Product at MSRP</div>
+        <div class="pick-name">Target &amp; Walmart</div>
+        <div class="pick-why">The most reliable place to find sealed product at official retail price. Check both stores — product sells out fast after new set launches. Arrive early on release day for the best selection.</div>
+        <div class="pick-rating">⭐⭐⭐⭐</div>
+        <div class="pick-note">Physical stores · MSRP pricing</div>
+        <a href="#" class="pick-link blue-bg">Find a store →</a>
+      </div>
+
+      <div class="pick-card" style="border-top:5px solid var(--purple);">
+        <div class="pick-icon">🏛️</div>
+        <div class="pick-cat" style="color:#7c5cbf;">Official Source</div>
+        <div class="pick-name">Pokemon Center</div>
+        <div class="pick-why">The official Pokémon store online. Exclusive products you can't find anywhere else, direct MSRP pricing, and first access to new releases. Products marked "Pokémon Center exclusive" only exist here.</div>
+        <div class="pick-rating">⭐⭐⭐⭐⭐</div>
+        <div class="pick-note">pokemoncenter.com</div>
+        <a href="#" class="pick-link purple-bg">Visit Pokemon Center →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LGS -->
+  <div class="picks-group" id="lgs">
+    <div class="group-head">
+      <div class="group-title">🗺️ Find Your Local Card Shop</div>
+    </div>
+    <div style="background:white;border:2.5px solid var(--ink);border-radius:20px;padding:28px 28px;box-shadow:4px 4px 0 var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div>
+        <div style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:700;margin-bottom:10px;">Your local game store is your best resource</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:16px;">A good LGS is worth more than any website. They'll help your kid price cards fairly, spot fakes, find community, and get into competitive play when they're ready. League nights are usually free.</p>
+        <a href="https://www.pokemon.com/us/pokemon-tcg/play-pokemon/find-a-professor/" target="_blank" rel="noopener" class="btn sm">Find events near me →</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:var(--green-bg);border-radius:12px;padding:14px;border-left:4px solid var(--green);">
+          <div style="font-weight:800;font-size:14px;margin-bottom:3px;">Pokémon League Nights</div>
+          <div style="font-size:13px;color:var(--ink-2);">Free weekly events for players of all ages. Great for trading and making friends who share the hobby.</div>
+        </div>
+        <div style="background:var(--blue-bg);border-radius:12px;padding:14px;border-left:4px solid var(--blue);">
+          <div style="font-weight:800;font-size:14px;margin-bottom:3px;">Pre-Release Events</div>
+          <div style="font-size:13px;color:var(--ink-2);">Open new set packs before retail release. A fantastic first experience for new collectors and their parents.</div>
+        </div>
+        <div style="background:var(--yellow-bg);border-radius:12px;padding:14px;border-left:4px solid var(--yellow);">
+          <div style="font-weight:800;font-size:14px;margin-bottom:3px;">Safe Trading</div>
+          <div style="font-size:13px;color:var(--ink-2);">LGS owners help new collectors trade fairly. Always look up card values together before any trade.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="nl-band" id="newsletter">
+  <div class="nl-inner">
+    <span class="nl-emoji">📬</span>
+    <h2 class="nl-h">We update our picks regularly</h2>
+    <p class="nl-sub">When prices change, new services launch, or better options appear — we update. Subscribe and we'll let you know when something new is worth your attention.</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="your@email.com">
+      <button class="nl-btn">Subscribe free →</button>
+    </div>
+    <div class="nl-perks">
+      <span class="nl-perk"><span class="pcheck">✓</span>Picks updates</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>Weekly tips</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>No spam</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><span class="logo-ball"></span>RaiseACollector</a>
+      <p>Helping parents raise confident, smart collectors — from first pack to first grade, one pull at a time.</p>
+    </div>
+    <div><div class="fc-head">Guides</div><ul><li><a href="#">First Cards</a></li><li><a href="#">Rarity Guide</a></li><li><a href="#">Card Values</a></li><li><a href="#">Grading</a></li></ul></div>
+    <div><div class="fc-head">Latest</div><ul><li><a href="#">Set Releases</a></li><li><a href="#">Market Updates</a></li><li><a href="#">Gift Guides</a></li></ul></div>
+    <div><div class="fc-head">Picks</div><ul><li><a href="#supplies">Supplies</a></li><li><a href="#grading">Grading Services</a></li><li><a href="#apps">Tracking Apps</a></li><li><a href="#buying">Where to Buy</a></li><li><a href="#lgs">Find Your LGS</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 RaiseACollector. All rights reserved.</p>
+    <p class="footer-disc">RaiseACollector participates in affiliate programs including Amazon Associates, TCGPlayer, PSA, CGC, and BGS. We earn commissions on qualifying purchases at no extra cost to you. Pokémon and related names are trademarks of Nintendo / Creatures / GAME FREAK.</p>
+  </div>
+</footer>
+</body>
+</html>

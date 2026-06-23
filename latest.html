@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latest News — RaiseACollector</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf7f2;--cream-2:#f3ede3;--cream-3:#e8dfd0;--ink:#2d2a26;--ink-2:#5c5650;--ink-3:#9a9088;--border:#e0d8cc;--red:#e8736a;--red-bg:#fdecea;--yellow:#f5c842;--yellow-bg:#fef9e6;--blue:#6baed6;--blue-bg:#eaf4fb;--green:#74c476;--green-bg:#edf7ee;--purple:#b39ddb;--purple-bg:#f3effc;--orange:#f4956a;--orange-bg:#fef0e8;--pink:#f48fb1;--pink-bg:#fdeef4;--teal:#4db6ac;--teal-bg:#e8f7f6;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+nav{background:var(--cream);border-bottom:2.5px solid var(--ink);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-ball{width:26px;height:26px;border-radius:50%;background:var(--red);border:2.5px solid var(--ink);display:inline-block;position:relative;flex-shrink:0;}
+.logo-ball::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:2.5px;background:var(--ink);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:100px;border:2px solid transparent;transition:all 0.15s;}
+.nav-links a:hover,.nav-links a.active{background:var(--cream-2);border-color:var(--border);color:var(--ink);}
+.nav-cta{background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;}
+.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px;}
+.ey-red{background:var(--red-bg);color:#c0392b;border:1.5px solid var(--red);}
+.ey-yellow{background:var(--yellow-bg);color:#b8861a;border:1.5px solid var(--yellow);}
+.ey-blue{background:var(--blue-bg);color:#2a7ab5;border:1.5px solid var(--blue);}
+.ey-green{background:var(--green-bg);color:#3a8c3c;border:1.5px solid var(--green);}
+.ey-purple{background:var(--purple-bg);color:#7c5cbf;border:1.5px solid var(--purple);}
+.ey-orange{background:var(--orange-bg);color:#c96a3a;border:1.5px solid var(--orange);}
+.ey-teal{background:var(--teal-bg);color:#2e8b84;border:1.5px solid var(--teal);}
+.section-h2{font-family:'Baloo 2',cursive;font-size:clamp(26px,3.5vw,40px);line-height:1.15;color:var(--ink);margin-bottom:10px;}
+.btn{background:var(--red);color:white;border:2.5px solid var(--ink);border-radius:100px;padding:13px 28px;font-size:15px;font-weight:800;text-decoration:none;display:inline-block;font-family:'Nunito',sans-serif;box-shadow:4px 4px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn.alt{background:var(--cream);color:var(--ink);}
+.btn.sm{padding:9px 20px;font-size:14px;box-shadow:3px 3px 0 var(--ink);}
+.ad-slot{background:var(--cream-2);border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;}
+.page-hero{background:var(--cream-2);border-bottom:2.5px solid var(--ink);padding:48px 5% 40px;}
+.page-hero-inner{max-width:1100px;margin:0 auto;}
+.page-hero h1{font-family:'Baloo 2',cursive;font-size:clamp(32px,5vw,52px);line-height:1.1;color:var(--ink);margin-bottom:12px;}
+.page-hero p{font-size:17px;color:var(--ink-2);max-width:560px;line-height:1.75;}
+
+/* FILTER */
+.filter-bar{padding:28px 5% 0;max-width:1100px;margin:0 auto;}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-tab{background:white;border:2px solid var(--border);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all 0.15s;font-family:'Nunito',sans-serif;}
+.filter-tab:hover,.filter-tab.active{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* FEATURED */
+.featured-section{padding:32px 5% 0;max-width:1100px;margin:0 auto;}
+.featured-card{background:white;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);text-decoration:none;display:grid;grid-template-columns:1fr 1.4fr;}
+.featured-card:hover{box-shadow:7px 7px 0 var(--ink);}
+.feat-thumb{background:var(--yellow-bg);display:flex;align-items:center;justify-content:center;font-size:80px;border-right:2.5px solid var(--ink);min-height:240px;}
+.feat-body{padding:32px 28px;}
+.feat-date{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:8px;}
+.feat-body h2{font-family:'Baloo 2',cursive;font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.2;}
+.feat-body p{font-size:15px;color:var(--ink-2);line-height:1.7;margin-bottom:18px;}
+.feat-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 12px;border-radius:100px;margin-bottom:14px;}
+
+/* ARTICLES GRID */
+.articles-section{padding:32px 5% 72px;max-width:1100px;margin:0 auto;}
+.articles-group{margin-bottom:48px;}
+.group-label{font-family:'Baloo 2',cursive;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.article-card{background:white;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;display:block;box-shadow:3px 3px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.article-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);}
+.article-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:38px;border-bottom:2px solid var(--ink);}
+.article-body{padding:16px;}
+.article-tag{font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;display:block;}
+.article-card h4{font-family:'Baloo 2',cursive;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.25;}
+.article-card p{font-size:13px;color:var(--ink-2);line-height:1.55;}
+.article-meta{padding:10px 16px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;}
+.article-date{font-size:11px;color:var(--ink-3);font-weight:700;}
+.article-read{font-size:12px;font-weight:800;color:var(--ink);}
+
+/* SIDEBAR LAYOUT */
+.content-with-sidebar{max-width:1100px;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start;}
+.sidebar{position:sticky;top:84px;}
+.sidebar-block{background:white;border:2.5px solid var(--ink);border-radius:18px;padding:20px;box-shadow:3px 3px 0 var(--ink);margin-bottom:16px;}
+.sidebar-title{font-family:'Baloo 2',cursive;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.sidebar-link{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);text-decoration:none;}
+.sidebar-link:last-child{border-bottom:none;}
+.sidebar-link-emoji{font-size:20px;flex-shrink:0;}
+.sidebar-link-text h5{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.sidebar-link-text p{font-size:11px;color:var(--ink-3);}
+.sidebar-ad{background:var(--cream-2);border:2px dashed var(--border);border-radius:12px;height:250px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* NL + FOOTER */
+.nl-band{background:var(--ink);padding:56px 5%;text-align:center;}
+.nl-inner{max-width:520px;margin:0 auto;}
+.nl-emoji{font-size:44px;margin-bottom:14px;display:block;}
+.nl-h{font-family:'Baloo 2',cursive;font-size:clamp(24px,3.5vw,36px);color:white;margin-bottom:10px;}
+.nl-sub{font-size:15px;color:#a89e8e;line-height:1.7;margin-bottom:22px;}
+.nl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.nl-input{flex:1;min-width:200px;background:rgba(255,255,255,0.09);border:2px solid rgba(255,255,255,0.18);border-radius:100px;padding:12px 20px;font-size:15px;color:white;font-family:'Nunito',sans-serif;outline:none;}
+.nl-input::placeholder{color:#7a7060;}
+.nl-input:focus{border-color:var(--yellow);}
+.nl-btn{background:var(--yellow);color:var(--ink);border:none;border-radius:100px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+.nl-perks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.nl-perk{font-size:12px;color:#a89e8e;display:flex;align-items:center;gap:5px;}
+.pcheck{color:var(--green);font-weight:800;}
+.site-footer{background:#231f1a;color:#a89e8e;padding:48px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-logo{font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:white;display:flex;align-items:center;gap:8px;margin-bottom:10px;text-decoration:none;}
+.footer-brand p{font-size:13px;line-height:1.7;max-width:260px;}
+.fc-head{font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#6a6058;margin-bottom:12px;}
+.site-footer ul{list-style:none;}.site-footer li{margin-bottom:8px;}
+.site-footer a{color:#a89e8e;text-decoration:none;font-size:14px;transition:color 0.2s;}
+.site-footer a:hover{color:white;}
+.footer-bottom{border-top:1px solid #3a3530;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:12px;}
+.footer-disc{font-size:11px;color:#6a6058;max-width:500px;}
+@media(max-width:900px){.content-with-sidebar{grid-template-columns:1fr;}.sidebar{position:static;}.featured-card{grid-template-columns:1fr;}.feat-thumb{border-right:none;border-bottom:2.5px solid var(--ink);min-height:120px;}}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span class="logo-ball"></span>RaiseACollector</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="guides.html">Guides</a></li>
+    <li><a href="latest.html" class="active">Latest</a></li>
+    <li><a href="picks.html">Picks</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Free Newsletter ✉️</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow ey-blue">📰 Latest</div>
+    <h1>What's happening<br>in the hobby</h1>
+    <p>Set release guides, market updates, gift guides, and everything a collecting parent needs to stay current — without wading through collector forums.</p>
+  </div>
+</div>
+
+<div style="padding:16px 5%;">
+  <div class="ad-slot" style="height:72px;max-width:1100px;margin:0 auto;">Advertisement</div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <button class="filter-tab active">All</button>
+    <button class="filter-tab">📦 Set Releases</button>
+    <button class="filter-tab">📊 Market Updates</button>
+    <button class="filter-tab">🎁 Gift Guides</button>
+    <button class="filter-tab">💡 Tips</button>
+    <button class="filter-tab">🗺️ Community</button>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-section" style="padding-top:28px;">
+  <a href="#" class="featured-card">
+    <div class="feat-thumb">🎄</div>
+    <div class="feat-body">
+      <span class="feat-tag" style="background:var(--red-bg);color:#c0392b;border:1.5px solid var(--red);">🎁 Gift Guide</span>
+      <div class="feat-date">June 2026 · Featured</div>
+      <h2>Best Pokémon Card Gifts for Kids in 2026 — The Parent's Honest Guide</h2>
+      <p>Before you grab whatever's left on the shelf, read this. We break down which sets are worth buying this year, what price you should actually pay, and which products look exciting but are a bad deal for beginners.</p>
+      <span class="btn sm alt">Read guide →</span>
+    </div>
+  </a>
+</div>
+
+<!-- CONTENT + SIDEBAR -->
+<div class="content-with-sidebar" style="padding-top:32px;padding-bottom:72px;">
+  <div>
+
+    <!-- SET RELEASES -->
+    <div class="articles-group">
+      <div class="group-label">📦 Set Releases</div>
+      <div class="articles-grid">
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--blue-bg);">⚡</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#2a7ab5;">📦 Set Release</span>
+            <h4>Chaos Rising: Is It Worth Buying for Your Kid?</h4>
+            <p>The chase cards, the value packs, what to open vs. hold, and whether this set lives up to the hype.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">June 2026</span><span class="article-read">Read →</span></div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--purple-bg);">🌙</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#7c5cbf;">📦 Set Release</span>
+            <h4>Prismatic Evolutions: Parent's Buying Guide (Updated)</h4>
+            <p>Still worth buying? Or has the hype cooled? We update our buying guide as prices settle.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">May 2026</span><span class="article-read">Read →</span></div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--teal-bg);">🌊</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#2e8b84;">📦 Set Release</span>
+            <h4>Lorcana: Wilds Unknown — What Parents Need to Know</h4>
+            <p>Disney Lorcana's newest set and whether it's worth getting into for families just starting out.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">May 2026</span><span class="article-read">Read →</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- MARKET UPDATES -->
+    <div class="articles-group">
+      <div class="group-label">📊 Market Updates</div>
+      <div class="articles-grid">
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--green-bg);">📈</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#3a8c3c;">📊 Market Update</span>
+            <h4>June 2026: Cards Worth Watching This Month</h4>
+            <p>What's climbing, what's cooling, and where smart collectors are putting their money right now.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">June 2026</span><span class="article-read">Read →</span></div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--orange-bg);">💸</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#c96a3a;">📊 Market Update</span>
+            <h4>PSA Raised Their Prices Again — What It Means for You</h4>
+            <p>How the new PSA pricing affects whether it's worth grading your kid's cards in 2026.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">April 2026</span><span class="article-read">Read →</span></div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--yellow-bg);">⚠️</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#b8861a;">💡 Tips</span>
+            <h4>The 5 Most Common Ways Parents Overpay for Cards</h4>
+            <p>From checkout-lane packs to Facebook Marketplace traps — the mistakes we see over and over.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">March 2026</span><span class="article-read">Read →</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- GIFT GUIDES -->
+    <div class="articles-group">
+      <div class="group-label">🎁 Gift Guides</div>
+      <div class="articles-grid">
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--red-bg);">🎂</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#c0392b;">🎁 Gift Guide</span>
+            <h4>Best Birthday Gifts for Young Pokémon Collectors (Under $50)</h4>
+            <p>What actually gets kids excited — and what looks impressive but disappoints when opened.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">April 2026</span><span class="article-read">Read →</span></div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb" style="background:var(--blue-bg);">🎒</div>
+          <div class="article-body">
+            <span class="article-tag" style="color:#2a7ab5;">🎁 Gift Guide</span>
+            <h4>The Complete Starter Kit for a New Collector</h4>
+            <p>Everything your kid needs to start collecting properly — under $75 total, all affiliate linked.</p>
+          </div>
+          <div class="article-meta"><span class="article-date">March 2026</span><span class="article-read">Read →</span></div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <div class="sidebar-title">📚 Popular Guides</div>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-emoji">✨</span>
+        <div class="sidebar-link-text"><h5>Rarity & Card Types</h5><p>What every symbol means</p></div>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-emoji">💰</span>
+        <div class="sidebar-link-text"><h5>What's My Card Worth?</h5><p>eBay sold listings explained</p></div>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-emoji">🏅</span>
+        <div class="sidebar-link-text"><h5>Card Grading Explained</h5><p>When it's worth the cost</p></div>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-link-emoji">🚨</span>
+        <div class="sidebar-link-text"><h5>Spot a Fake Card</h5><p>Don't get burned</p></div>
+      </a>
+    </div>
+
+    <div class="sidebar-ad">Ad · 300×250</div>
+
+    <div class="sidebar-block" style="margin-top:16px;background:var(--yellow-bg);border-color:var(--yellow);">
+      <div class="sidebar-title" style="border-color:rgba(0,0,0,0.1);">📬 Free Newsletter</div>
+      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px;line-height:1.6;">Get weekly set alerts and market tips — written for parents, not experts.</p>
+      <a href="#newsletter" class="btn sm" style="display:block;text-align:center;">Subscribe free →</a>
+    </div>
+  </aside>
+</div>
+
+<section class="nl-band" id="newsletter">
+  <div class="nl-inner">
+    <span class="nl-emoji">📬</span>
+    <h2 class="nl-h">Stay one step ahead</h2>
+    <p class="nl-sub">Weekly set releases, market tips, and parent guides — so you're never caught off guard when your kid asks "is this card worth anything?"</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="your@email.com">
+      <button class="nl-btn">Subscribe free →</button>
+    </div>
+    <div class="nl-perks">
+      <span class="nl-perk"><span class="pcheck">✓</span>Weekly updates</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>Set release alerts</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>No spam</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><span class="logo-ball"></span>RaiseACollector</a>
+      <p>Helping parents raise confident, smart collectors — from first pack to first grade, one pull at a time.</p>
+    </div>
+    <div><div class="fc-head">Guides</div><ul><li><a href="#">First Cards</a></li><li><a href="#">Rarity Guide</a></li><li><a href="#">Card Values</a></li><li><a href="#">Grading</a></li></ul></div>
+    <div><div class="fc-head">Latest</div><ul><li><a href="#">Set Releases</a></li><li><a href="#">Market Updates</a></li><li><a href="#">Gift Guides</a></li><li><a href="#">Newsletter</a></li></ul></div>
+    <div><div class="fc-head">Picks</div><ul><li><a href="#">Supplies</a></li><li><a href="#">Grading Services</a></li><li><a href="#">Tracking Apps</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 RaiseACollector. All rights reserved.</p>
+    <p class="footer-disc">RaiseACollector participates in affiliate programs. Pokémon and related names are trademarks of Nintendo / Creatures / GAME FREAK.</p>
+  </div>
+</footer>
+</body>
+</html>

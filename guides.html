@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collector Guides — RaiseACollector</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf7f2;--cream-2:#f3ede3;--cream-3:#e8dfd0;--ink:#2d2a26;--ink-2:#5c5650;--ink-3:#9a9088;--border:#e0d8cc;--red:#e8736a;--red-bg:#fdecea;--yellow:#f5c842;--yellow-bg:#fef9e6;--blue:#6baed6;--blue-bg:#eaf4fb;--green:#74c476;--green-bg:#edf7ee;--purple:#b39ddb;--purple-bg:#f3effc;--orange:#f4956a;--orange-bg:#fef0e8;--pink:#f48fb1;--pink-bg:#fdeef4;--teal:#4db6ac;--teal-bg:#e8f7f6;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+nav{background:var(--cream);border-bottom:2.5px solid var(--ink);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-ball{width:26px;height:26px;border-radius:50%;background:var(--red);border:2.5px solid var(--ink);display:inline-block;position:relative;flex-shrink:0;}
+.logo-ball::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:2.5px;background:var(--ink);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:100px;border:2px solid transparent;transition:all 0.15s;}
+.nav-links a:hover,.nav-links a.active{background:var(--cream-2);border-color:var(--border);color:var(--ink);}
+.nav-cta{background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;}
+.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px;}
+.ey-red{background:var(--red-bg);color:#c0392b;border:1.5px solid var(--red);}
+.ey-yellow{background:var(--yellow-bg);color:#b8861a;border:1.5px solid var(--yellow);}
+.ey-blue{background:var(--blue-bg);color:#2a7ab5;border:1.5px solid var(--blue);}
+.ey-green{background:var(--green-bg);color:#3a8c3c;border:1.5px solid var(--green);}
+.ey-purple{background:var(--purple-bg);color:#7c5cbf;border:1.5px solid var(--purple);}
+.ey-orange{background:var(--orange-bg);color:#c96a3a;border:1.5px solid var(--orange);}
+.ey-teal{background:var(--teal-bg);color:#2e8b84;border:1.5px solid var(--teal);}
+.section-h2{font-family:'Baloo 2',cursive;font-size:clamp(26px,3.5vw,40px);line-height:1.15;color:var(--ink);margin-bottom:10px;}
+.section-p{font-size:16px;color:var(--ink-2);line-height:1.75;}
+.btn{background:var(--red);color:white;border:2.5px solid var(--ink);border-radius:100px;padding:13px 28px;font-size:15px;font-weight:800;text-decoration:none;display:inline-block;font-family:'Nunito',sans-serif;box-shadow:4px 4px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.btn.alt{background:var(--cream);color:var(--ink);}
+.btn.sm{padding:9px 20px;font-size:14px;box-shadow:3px 3px 0 var(--ink);}
+.ad-slot{background:var(--cream-2);border:2px dashed var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* PAGE HERO */
+.page-hero{background:var(--cream-2);border-bottom:2.5px solid var(--ink);padding:48px 5% 40px;}
+.page-hero-inner{max-width:1100px;margin:0 auto;}
+.page-hero h1{font-family:'Baloo 2',cursive;font-size:clamp(32px,5vw,52px);line-height:1.1;color:var(--ink);margin-bottom:12px;}
+.page-hero p{font-size:17px;color:var(--ink-2);max-width:560px;line-height:1.75;}
+
+/* HOW TO READ */
+.how-strip{background:white;border-bottom:2.5px solid var(--ink);padding:20px 5%;}
+.how-strip-inner{max-width:1100px;margin:0 auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+.how-label{font-size:13px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.how-items{display:flex;gap:12px;flex-wrap:wrap;}
+.how-badge{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:2px solid var(--ink);font-size:13px;font-weight:700;}
+.hb-parent{background:var(--purple-bg);color:#7c5cbf;border-color:var(--purple);}
+.hb-kid{background:var(--yellow-bg);color:#b8861a;border-color:var(--yellow);}
+.hb-start{background:var(--green-bg);color:#3a8c3c;border-color:var(--green);}
+.hb-next{background:var(--orange-bg);color:#c96a3a;border-color:var(--orange);}
+
+/* FILTER TABS */
+.filter-bar{padding:28px 5% 0;max-width:1100px;margin:0 auto;}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.filter-tab{background:white;border:2px solid var(--border);border-radius:100px;padding:8px 18px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all 0.15s;font-family:'Nunito',sans-serif;}
+.filter-tab:hover,.filter-tab.active{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* GUIDE GRID */
+.guides-section{padding:32px 5% 72px;max-width:1100px;margin:0 auto;}
+.guide-group{margin-bottom:48px;}
+.group-label{font-family:'Baloo 2',cursive;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+
+/* GUIDE CARD */
+.guide-card{background:white;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;display:block;box-shadow:4px 4px 0 var(--ink);transition:transform 0.15s,box-shadow 0.15s;}
+.guide-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.guide-card-top{padding:22px 22px 0;}
+.guide-emoji{font-size:36px;margin-bottom:12px;display:block;}
+.guide-card h3{font-family:'Baloo 2',cursive;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.guide-card .desc{font-size:14px;color:var(--ink-2);line-height:1.65;margin-bottom:14px;}
+
+/* DUAL LAYER PREVIEW */
+.dual-preview{border-top:2px solid var(--border);}
+.dp-parent{background:var(--purple-bg);padding:10px 22px;display:flex;gap:8px;align-items:flex-start;}
+.dp-kid{background:var(--yellow-bg);padding:10px 22px;display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--border);}
+.dp-label{font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;margin-top:2px;flex-shrink:0;}
+.dp-parent .dp-label{color:#7c5cbf;}
+.dp-kid .dp-label{color:#b8861a;}
+.dp-text{font-size:12px;color:var(--ink-2);line-height:1.5;}
+.guide-footer{padding:12px 22px;display:flex;justify-content:space-between;align-items:center;}
+.level-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;border:1.5px solid currentColor;}
+.lv-start{background:var(--green-bg);color:#3a8c3c;}
+.lv-next{background:var(--yellow-bg);color:#b8861a;}
+.lv-parent{background:var(--purple-bg);color:#7c5cbf;}
+.lv-tools{background:var(--blue-bg);color:#2a7ab5;}
+.read-link{font-size:13px;font-weight:800;color:var(--ink);}
+
+/* COMING SOON */
+.coming-card{background:var(--cream-2);border:2.5px dashed var(--border);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:200px;}
+.coming-card h3{font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;color:var(--ink-3);margin-bottom:6px;}
+.coming-card p{font-size:13px;color:var(--ink-3);}
+
+/* NL + FOOTER */
+.nl-band{background:var(--ink);padding:56px 5%;text-align:center;}
+.nl-inner{max-width:520px;margin:0 auto;}
+.nl-emoji{font-size:44px;margin-bottom:14px;display:block;}
+.nl-h{font-family:'Baloo 2',cursive;font-size:clamp(24px,3.5vw,36px);color:white;margin-bottom:10px;}
+.nl-sub{font-size:15px;color:#a89e8e;line-height:1.7;margin-bottom:22px;}
+.nl-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.nl-input{flex:1;min-width:200px;background:rgba(255,255,255,0.09);border:2px solid rgba(255,255,255,0.18);border-radius:100px;padding:12px 20px;font-size:15px;color:white;font-family:'Nunito',sans-serif;outline:none;}
+.nl-input::placeholder{color:#7a7060;}
+.nl-input:focus{border-color:var(--yellow);}
+.nl-btn{background:var(--yellow);color:var(--ink);border:none;border-radius:100px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+.nl-perks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.nl-perk{font-size:12px;color:#a89e8e;display:flex;align-items:center;gap:5px;}
+.pcheck{color:var(--green);font-weight:800;}
+.site-footer{background:#231f1a;color:#a89e8e;padding:48px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-logo{font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:white;display:flex;align-items:center;gap:8px;margin-bottom:10px;text-decoration:none;}
+.footer-brand p{font-size:13px;line-height:1.7;max-width:260px;}
+.fc-head{font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#6a6058;margin-bottom:12px;}
+.site-footer ul{list-style:none;}
+.site-footer li{margin-bottom:8px;}
+.site-footer a{color:#a89e8e;text-decoration:none;font-size:14px;transition:color 0.2s;}
+.site-footer a:hover{color:white;}
+.footer-bottom{border-top:1px solid #3a3530;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:12px;}
+.footer-disc{font-size:11px;color:#6a6058;max-width:500px;}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span class="logo-ball"></span>RaiseACollector</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="guides.html" class="active">Guides</a></li>
+    <li><a href="latest.html">Latest</a></li>
+    <li><a href="picks.html">Picks</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Free Newsletter ✉️</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow ey-green">📚 Collector Guides</div>
+    <h1>Everything a collecting<br>parent needs to know</h1>
+    <p>Clear, structured guides written for parents first — so you can understand the hobby, answer your kid's questions, and make smart decisions together. Each guide has a parent explanation and a kid-friendly version.</p>
+  </div>
+</div>
+
+<!-- HOW TO READ -->
+<div class="how-strip">
+  <div class="how-strip-inner">
+    <span class="how-label">How to read our guides:</span>
+    <div class="how-items">
+      <span class="how-badge hb-parent">💜 Parent Note — the full explanation</span>
+      <span class="how-badge hb-kid">🟡 Kid Version — the simple takeaway</span>
+      <span class="how-badge hb-start">🟢 Start here — brand new collectors</span>
+      <span class="how-badge hb-next">🟠 Next step — once you know the basics</span>
+    </div>
+  </div>
+</div>
+
+<div style="padding:16px 5%;">
+  <div class="ad-slot" style="height:72px;max-width:1100px;margin:0 auto;">Advertisement</div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <button class="filter-tab active">All Guides</button>
+    <button class="filter-tab">🟢 Start Here</button>
+    <button class="filter-tab">🟠 Next Steps</button>
+    <button class="filter-tab">💜 Parents Only</button>
+    <button class="filter-tab">🔵 Tools &amp; Apps</button>
+  </div>
+</div>
+
+<!-- GUIDES -->
+<div class="guides-section">
+
+  <!-- GETTING STARTED -->
+  <div class="guide-group">
+    <div class="group-label">🌱 Getting Started</div>
+    <div class="guide-grid">
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--green);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🌱</span>
+          <h3>Your First Cards</h3>
+          <p class="desc">What to buy when you're just starting out, why that spinner rack at Target isn't always your best move, and the smartest way to enter the hobby.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">ETBs give the best value per pack for beginners. Avoid Walmart blister packs — they're the same price with fewer cards and no promo.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">An Elite Trainer Box is the best thing to start with — it comes with sleeves, dice, and a bunch of packs!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-start">🟢 Start here</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--yellow);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">✨</span>
+          <h3>Rarity & Card Types</h3>
+          <p class="desc">Every symbol on your card explained — what Commons, Rares, Illustration Rares, and Special Illustration Rares actually mean for you and your collection.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Card number exceeding the set total indicates a Secret Rare — these are the high-value chase cards that can be worth $50 to $2,000+.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">If your card's number is bigger than the total on the bottom, you pulled something special! Check what it's worth!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-start">🟢 Start here</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--blue);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🗂️</span>
+          <h3>Storing Your Cards</h3>
+          <p class="desc">Penny sleeves, toploaders, binders — exactly what to buy for every type of card, from common to PSA-worthy pulls. Your card's condition determines its value.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Any card worth over $10 should be in a penny sleeve immediately after pulling. Surface scratches reduce grade value significantly.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Put every shiny card straight into a sleeve after you pull it — even touching the surface too much can scratch it!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-start">🟢 Start here</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- UNDERSTANDING VALUE -->
+  <div class="guide-group">
+    <div class="group-label">💰 Understanding Value</div>
+    <div class="guide-grid">
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--orange);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">💰</span>
+          <h3>What's My Card Worth?</h3>
+          <p class="desc">How to find any card's real market value using eBay sold listings and TCGPlayer in under 2 minutes — and why the price on a listing isn't what a card is worth.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Always check "sold listings" on eBay, not current listings. Asking price and sale price are completely different numbers.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Search your card on eBay, then click "Sold" — that's what people actually paid for it, not just what someone hopes to get!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-next">🟠 Next step</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--teal);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🛒</span>
+          <h3>MSRP vs Market Price</h3>
+          <p class="desc">What stores charge vs. what cards actually cost on the open market — and how to find product at fair prices instead of paying scalper premiums.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Target, Walmart, and Pokemon Center sell at MSRP. eBay and Facebook Marketplace are secondary market — prices fluctuate with demand.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Buy packs from Target or Walmart first — they're the cheapest! Online stores often charge way more for the same thing.</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-next">🟠 Next step</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--red);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🔍</span>
+          <h3>Packs vs. Singles</h3>
+          <p class="desc">The math most parents get wrong — why buying the specific card your kid wants on TCGPlayer is almost always cheaper than trying to pull it from packs.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Opening 10 packs at $5 each to find a $30 card costs $50 on average. Buying the card directly costs $30. Singles almost always win.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">If you really want one specific card, just buy it! It's usually cheaper than opening tons of packs hoping to pull it.</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-next">🟠 Next step</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- PROTECTING + GROWING -->
+  <div class="guide-group">
+    <div class="group-label">📈 Protecting &amp; Growing Your Collection</div>
+    <div class="guide-grid">
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--purple);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🏅</span>
+          <h3>Card Grading Explained</h3>
+          <p class="desc">What PSA, CGC and BGS actually do, what the grades mean, when it's worth the money, and how to tell if your card has a shot at a PSA 10.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">PSA charges ~$33/card minimum. Only grade cards worth $50+ raw in near-mint condition. A PSA 10 on the right card can 3-5x its value.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Grading puts your card in a special case with an official score. A "10" means it's basically perfect — and worth way more!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-next">🟠 Next step</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--blue);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">📱</span>
+          <h3>Track Your Collection</h3>
+          <p class="desc">The best free apps to catalog your cards, see what your collection is worth in real time, and spot which cards are rising or falling in value.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Collectr and Dex both offer free tracking with live market prices. Great for teaching kids about asset value and financial tracking.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Scan your cards with the Collectr app and watch your collection's total value go up — it updates automatically!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-tools">🔵 Tools</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--red);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🚨</span>
+          <h3>How to Spot a Fake Card</h3>
+          <p class="desc">Fake cards are everywhere — on eBay, Facebook Marketplace, and even some local shops. Here's exactly what to look for before you buy or trade.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Check font weight, card thickness, and holographic pattern. Fakes often feel lighter and the foil looks flat or overly sparkly.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">If a rare card feels too light or the shiny part looks wrong, it might be fake. Always buy from trusted sellers!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-next">🟠 Next step</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- PARENTS ONLY -->
+  <div class="guide-group">
+    <div class="group-label">💜 Parent's Corner</div>
+    <div class="guide-grid">
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--purple);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">👨‍👩‍👧</span>
+          <h3>The Parent's Handbook</h3>
+          <p class="desc">Setting a monthly budget, spotting online scams targeting kids, making this a bonding experience, and navigating the hobby alongside your child.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Set a fixed monthly card budget before any store visit. Write it down together. This is one of the best practical money lessons the hobby offers.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">Having a card budget is actually great — it makes every purchase feel more exciting because you planned for it!</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-parent">💜 Parents</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <a href="#" class="guide-card" style="border-top:5px solid var(--teal);">
+        <div class="guide-card-top">
+          <span class="guide-emoji">🏪</span>
+          <h3>Finding Your Local Card Shop</h3>
+          <p class="desc">How to find your nearest LGS, what to expect at Pokemon League nights, how pre-release events work, and why the local community matters.</p>
+        </div>
+        <div class="dual-preview">
+          <div class="dp-parent"><span class="dp-label">💜 Parent</span><span class="dp-text">Pokemon League nights at local stores are usually free for kids. It's structured, supervised, and one of the best social environments the hobby offers.</span></div>
+          <div class="dp-kid"><span class="dp-label">🟡 Kid</span><span class="dp-text">League nights are where you make friends who love cards too! You can trade, battle, and learn from players way better than you.</span></div>
+        </div>
+        <div class="guide-footer">
+          <span class="level-tag lv-parent">💜 Parents</span>
+          <span class="read-link">Read →</span>
+        </div>
+      </a>
+
+      <!-- COMING SOON -->
+      <div class="coming-card">
+        <div style="font-size:36px;margin-bottom:12px;">✍️</div>
+        <h3>More guides coming soon</h3>
+        <p>Subscribe to the newsletter and we'll let you know when new guides drop.</p>
+        <a href="#newsletter" style="display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--ink-2);">Get notified →</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- NL -->
+<section class="nl-band" id="newsletter">
+  <div class="nl-inner">
+    <span class="nl-emoji">📬</span>
+    <h2 class="nl-h">New guides in your inbox</h2>
+    <p class="nl-sub">We publish new guides regularly. Subscribe and we'll send them straight to you — along with weekly market tips and set release guides.</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="your@email.com">
+      <button class="nl-btn">Subscribe free →</button>
+    </div>
+    <div class="nl-perks">
+      <span class="nl-perk"><span class="pcheck">✓</span>New guide alerts</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>Weekly tips</span>
+      <span class="nl-perk"><span class="pcheck">✓</span>No spam</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><span class="logo-ball"></span>RaiseACollector</a>
+      <p>Helping parents raise confident, smart collectors — from first pack to first grade, one pull at a time.</p>
+    </div>
+    <div><div class="fc-head">Guides</div><ul><li><a href="#">First Cards</a></li><li><a href="#">Rarity Guide</a></li><li><a href="#">Card Values</a></li><li><a href="#">Card Grading</a></li><li><a href="#">Storing Cards</a></li></ul></div>
+    <div><div class="fc-head">Latest</div><ul><li><a href="#">Set Releases</a></li><li><a href="#">Market Updates</a></li><li><a href="#">Gift Guides</a></li><li><a href="#">Newsletter</a></li></ul></div>
+    <div><div class="fc-head">Picks</div><ul><li><a href="#">Card Supplies</a></li><li><a href="#">Grading Services</a></li><li><a href="#">Tracking Apps</a></li><li><a href="#">Buy Singles</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 RaiseACollector. All rights reserved.</p>
+    <p class="footer-disc">RaiseACollector participates in affiliate programs. We may earn commissions at no extra cost to you. Pokémon and related names are trademarks of Nintendo / Creatures / GAME FREAK.</p>
+  </div>
+</footer>
+
+</body>
+</html>
